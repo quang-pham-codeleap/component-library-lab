@@ -23,7 +23,15 @@ Before we write a single code that can goes live in the Library, we research. Th
 
 # Getting Started
 
-To run this application:
+To run this application
+
+1/ Add `.npmrc` to install `@jtl/platform-internal-react`
+
+```bash
+touch .npmrc
+```
+
+2/ Install dependency and Start
 
 ```bash
 yarn install
