@@ -10,9 +10,9 @@ Before we write a single code that can goes live in the Library, we research. Th
 
 ## Why This Project?
 
-* **Benchmarking:** Rapidly compare how libraries like Radix, Headless UI, or Aria-Kit handle complex states (accessibility, keyboard navigation, focus management).
-* **Collaborative Prototyping:** Share a live URL with the team to debate a pattern before it's committed to the main library.
-* **Zero-Overhead Exploration:** A lightweight, dependency-lean environment where you can "break things" without too much overhead.
+- **Benchmarking:** Rapidly compare how libraries like Radix, Headless UI, or Aria-Kit handle complex states (accessibility, keyboard navigation, focus management).
+- **Collaborative Prototyping:** Share a live URL with the team to debate a pattern before it's committed to the main library.
+- **Zero-Overhead Exploration:** A lightweight, dependency-lean environment where you can "break things" without too much overhead.
 
 ## How to Use
 
@@ -50,9 +50,7 @@ yarn run test
 
 This project uses [Tailwind CSS](https://tailwindcss.com/) for styling.
 
-
 ## Linting & Formatting
-
 
 This project uses [eslint](https://eslint.org/) and [prettier](https://prettier.io/) for linting and formatting. Eslint is configured using [tanstack/eslint-config](https://tanstack.com/config/latest/docs/eslint). The following scripts are available:
 
@@ -62,7 +60,6 @@ yarn run format
 yarn run check
 ```
 
-
 ## Shadcn
 
 Add components using the latest version of [Shadcn](https://ui.shadcn.com/).
@@ -71,9 +68,8 @@ Add components using the latest version of [Shadcn](https://ui.shadcn.com/).
 pnpm dlx shadcn@latest add button
 ```
 
-
-
 ## Routing
+
 This project uses [TanStack Router](https://tanstack.com/router). The initial setup is a file based router. Which means that the routes are managed as files in `src/routes`.
 
 ### Adding A Route
@@ -89,7 +85,7 @@ Now that you have two routes you can use a `Link` component to navigate between 
 To use SPA (Single Page Application) navigation you will need to import the `Link` component from `@tanstack/react-router`.
 
 ```tsx
-import { Link } from "@tanstack/react-router";
+import { Link } from '@tanstack/react-router'
 ```
 
 Then anywhere in your JSX you can use it like so:
@@ -112,7 +108,7 @@ Here is an example layout that includes a header:
 import { Outlet, createRootRoute } from '@tanstack/react-router'
 import { TanStackRouterDevtools } from '@tanstack/react-router-devtools'
 
-import { Link } from "@tanstack/react-router";
+import { Link } from '@tanstack/react-router'
 
 export const Route = createRootRoute({
   component: () => (

@@ -9,8 +9,8 @@ function LandingPage() {
           </h1>
         </div>
         <p className="text-lg text-slate-600 max-w-2xl">
-          The collaborative research ground for our component library. 
-          Stop reinventing the wheel—compare existing patterns and prototype here.
+          The collaborative research ground for our component library. Stop
+          reinventing the wheel—compare existing patterns and prototype here.
         </p>
       </header>
 
@@ -42,10 +42,12 @@ function LandingPage() {
             🚀 Active Branches
           </h2>
           <div className="bg-slate-50 p-4 rounded-lg border border-dashed border-slate-300 text-center">
-            <p className="text-sm text-slate-500 mb-2">Check GitHub for active research branches</p>
-            <a 
-              href="https://github.com/[YOUR_ORG]/ui-labs/branches" 
-              target="_blank" 
+            <p className="text-sm text-slate-500 mb-2">
+              Check GitHub for active research branches
+            </p>
+            <a
+              href="https://github.com/[YOUR_ORG]/ui-labs/branches"
+              target="_blank"
               className="text-xs font-mono text-blue-600 hover:underline"
             >
               view-remote-branches →
@@ -57,7 +59,8 @@ function LandingPage() {
         <section className="bg-blue-600 p-6 rounded-xl border border-blue-700 shadow-md text-white">
           <h2 className="text-xl font-bold mb-4">Start Researching</h2>
           <p className="text-blue-100 text-sm mb-6">
-            Ready to test a new UI pattern? Switch to a new branch and start editing <code>src/routes/</code>.
+            Ready to test a new UI pattern? Switch to a new branch and start
+            editing <code>src/routes/</code>.
           </p>
           <code className="block bg-blue-900/50 p-3 rounded text-xs mb-4 text-blue-200">
             git checkout -b research/[name]
