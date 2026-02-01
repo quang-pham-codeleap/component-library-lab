@@ -1,18 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { useMemo, useState } from 'react'
-import {
-  Home,
-  Menu,
-  X,
-  Beaker,
-  MousePointer2,
-} from 'lucide-react'
-
-const NAV_ITEMS = [
-  { label: 'Dashboard', to: '/', icon: Home },
-  { type: 'header', label: 'Sidebar Research' },
-  { label: 'Tree vs Sidebar View', to: '/research/tree', icon: MousePointer2 },
-]
+import { Menu, X, Beaker } from 'lucide-react'
+import { NAV_ITEMS } from '@/constants'
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false)

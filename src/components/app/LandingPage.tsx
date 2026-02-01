@@ -5,7 +5,7 @@ function LandingPage() {
         <div className="flex items-center gap-3 mb-2">
           <span className="text-3xl">🧪</span>
           <h1 className="text-4xl font-black tracking-tight text-slate-900">
-            UI Labs <span className="text-blue-600">Workbench</span>
+            Component <span className="text-blue-600">Workbench</span>
           </h1>
         </div>
         <p className="text-lg text-slate-600 max-w-2xl">
