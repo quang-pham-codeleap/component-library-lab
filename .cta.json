@@ -1,0 +1,15 @@
+{
+  "projectName": "component-library-lab",
+  "mode": "file-router",
+  "typescript": true,
+  "packageManager": "yarn",
+  "tailwind": true,
+  "addOnOptions": {},
+  "git": true,
+  "version": 1,
+  "framework": "react-cra",
+  "chosenAddOns": [
+    "eslint",
+    "shadcn"
+  ]
+}
