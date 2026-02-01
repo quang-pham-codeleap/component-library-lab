@@ -9,38 +9,64 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as ResearchesRouteImport } from './routes/researches'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ResearchesTreeRouteImport } from './routes/researches/tree'
 
+const ResearchesRoute = ResearchesRouteImport.update({
+  id: '/researches',
+  path: '/researches',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResearchesTreeRoute = ResearchesTreeRouteImport.update({
+  id: '/tree',
+  path: '/tree',
+  getParentRoute: () => ResearchesRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/researches': typeof ResearchesRouteWithChildren
+  '/researches/tree': typeof ResearchesTreeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/researches': typeof ResearchesRouteWithChildren
+  '/researches/tree': typeof ResearchesTreeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/researches': typeof ResearchesRouteWithChildren
+  '/researches/tree': typeof ResearchesTreeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/researches' | '/researches/tree'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/researches' | '/researches/tree'
+  id: '__root__' | '/' | '/researches' | '/researches/tree'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ResearchesRoute: typeof ResearchesRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/researches': {
+      id: '/researches'
+      path: '/researches'
+      fullPath: '/researches'
+      preLoaderRoute: typeof ResearchesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -48,11 +74,31 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/researches/tree': {
+      id: '/researches/tree'
+      path: '/tree'
+      fullPath: '/researches/tree'
+      preLoaderRoute: typeof ResearchesTreeRouteImport
+      parentRoute: typeof ResearchesRoute
+    }
   }
 }
 
+interface ResearchesRouteChildren {
+  ResearchesTreeRoute: typeof ResearchesTreeRoute
+}
+
+const ResearchesRouteChildren: ResearchesRouteChildren = {
+  ResearchesTreeRoute: ResearchesTreeRoute,
+}
+
+const ResearchesRouteWithChildren = ResearchesRoute._addFileChildren(
+  ResearchesRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ResearchesRoute: ResearchesRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
