@@ -18,8 +18,9 @@ Before we write a single code that can goes live in the Library, we research. Th
 
 1. Open this repo in StackBlitz.
 2. Install the specific UI library you are researching.
-3. Build a "Proof of Concept" (PoC).
-4. Share the link for Peer Review
+3. Create a new folder under the directory `researches` along with the routes under the `routes` folder.
+4. Build a "Proof of Concept" (PoC) in the given folder.
+5. Share the link for Peer Review
 
 # Getting Started
 
