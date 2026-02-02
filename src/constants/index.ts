@@ -5,6 +5,7 @@ export const NAV_ITEMS = [
   { type: 'header', label: 'Reference Libraries' },
   { label: 'Material UI (MUI)', to: '/library/mui', icon: Layers },
   { label: 'Ant Design (AntD)', to: '/library/antd', icon: Layers },
+  { label: 'Prime (PrimeReact)', to: '/library/prime', icon: Layers },
   { type: 'header', label: 'Component Research' },
   {
     label: 'Select Menus',
