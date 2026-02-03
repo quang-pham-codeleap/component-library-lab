@@ -10,12 +10,21 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as ResearchesRouteImport } from './routes/researches'
+import { Route as LibraryRouteImport } from './routes/library'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ResearchesTreeRouteImport } from './routes/researches/tree'
+import { Route as LibraryPrimeRouteImport } from './routes/library/prime'
+import { Route as LibraryMuiRouteImport } from './routes/library/mui'
+import { Route as LibraryAntdRouteImport } from './routes/library/antd'
 
 const ResearchesRoute = ResearchesRouteImport.update({
   id: '/researches',
   path: '/researches',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LibraryRoute = LibraryRouteImport.update({
+  id: '/library',
+  path: '/library',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -28,33 +37,83 @@ const ResearchesTreeRoute = ResearchesTreeRouteImport.update({
   path: '/tree',
   getParentRoute: () => ResearchesRoute,
 } as any)
+const LibraryPrimeRoute = LibraryPrimeRouteImport.update({
+  id: '/prime',
+  path: '/prime',
+  getParentRoute: () => LibraryRoute,
+} as any)
+const LibraryMuiRoute = LibraryMuiRouteImport.update({
+  id: '/mui',
+  path: '/mui',
+  getParentRoute: () => LibraryRoute,
+} as any)
+const LibraryAntdRoute = LibraryAntdRouteImport.update({
+  id: '/antd',
+  path: '/antd',
+  getParentRoute: () => LibraryRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/library': typeof LibraryRouteWithChildren
   '/researches': typeof ResearchesRouteWithChildren
+  '/library/antd': typeof LibraryAntdRoute
+  '/library/mui': typeof LibraryMuiRoute
+  '/library/prime': typeof LibraryPrimeRoute
   '/researches/tree': typeof ResearchesTreeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/library': typeof LibraryRouteWithChildren
   '/researches': typeof ResearchesRouteWithChildren
+  '/library/antd': typeof LibraryAntdRoute
+  '/library/mui': typeof LibraryMuiRoute
+  '/library/prime': typeof LibraryPrimeRoute
   '/researches/tree': typeof ResearchesTreeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/library': typeof LibraryRouteWithChildren
   '/researches': typeof ResearchesRouteWithChildren
+  '/library/antd': typeof LibraryAntdRoute
+  '/library/mui': typeof LibraryMuiRoute
+  '/library/prime': typeof LibraryPrimeRoute
   '/researches/tree': typeof ResearchesTreeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/researches' | '/researches/tree'
+  fullPaths:
+    | '/'
+    | '/library'
+    | '/researches'
+    | '/library/antd'
+    | '/library/mui'
+    | '/library/prime'
+    | '/researches/tree'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/researches' | '/researches/tree'
-  id: '__root__' | '/' | '/researches' | '/researches/tree'
+  to:
+    | '/'
+    | '/library'
+    | '/researches'
+    | '/library/antd'
+    | '/library/mui'
+    | '/library/prime'
+    | '/researches/tree'
+  id:
+    | '__root__'
+    | '/'
+    | '/library'
+    | '/researches'
+    | '/library/antd'
+    | '/library/mui'
+    | '/library/prime'
+    | '/researches/tree'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  LibraryRoute: typeof LibraryRouteWithChildren
   ResearchesRoute: typeof ResearchesRouteWithChildren
 }
 
@@ -65,6 +124,13 @@ declare module '@tanstack/react-router' {
       path: '/researches'
       fullPath: '/researches'
       preLoaderRoute: typeof ResearchesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/library': {
+      id: '/library'
+      path: '/library'
+      fullPath: '/library'
+      preLoaderRoute: typeof LibraryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -81,8 +147,44 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResearchesTreeRouteImport
       parentRoute: typeof ResearchesRoute
     }
+    '/library/prime': {
+      id: '/library/prime'
+      path: '/prime'
+      fullPath: '/library/prime'
+      preLoaderRoute: typeof LibraryPrimeRouteImport
+      parentRoute: typeof LibraryRoute
+    }
+    '/library/mui': {
+      id: '/library/mui'
+      path: '/mui'
+      fullPath: '/library/mui'
+      preLoaderRoute: typeof LibraryMuiRouteImport
+      parentRoute: typeof LibraryRoute
+    }
+    '/library/antd': {
+      id: '/library/antd'
+      path: '/antd'
+      fullPath: '/library/antd'
+      preLoaderRoute: typeof LibraryAntdRouteImport
+      parentRoute: typeof LibraryRoute
+    }
   }
 }
+
+interface LibraryRouteChildren {
+  LibraryAntdRoute: typeof LibraryAntdRoute
+  LibraryMuiRoute: typeof LibraryMuiRoute
+  LibraryPrimeRoute: typeof LibraryPrimeRoute
+}
+
+const LibraryRouteChildren: LibraryRouteChildren = {
+  LibraryAntdRoute: LibraryAntdRoute,
+  LibraryMuiRoute: LibraryMuiRoute,
+  LibraryPrimeRoute: LibraryPrimeRoute,
+}
+
+const LibraryRouteWithChildren =
+  LibraryRoute._addFileChildren(LibraryRouteChildren)
 
 interface ResearchesRouteChildren {
   ResearchesTreeRoute: typeof ResearchesTreeRoute
@@ -98,6 +200,7 @@ const ResearchesRouteWithChildren = ResearchesRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  LibraryRoute: LibraryRouteWithChildren,
   ResearchesRoute: ResearchesRouteWithChildren,
 }
 export const routeTree = rootRouteImport
