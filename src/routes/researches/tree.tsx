@@ -1,3 +1,4 @@
+import Page from '@/researches/tree/TreePage'
 import { createFileRoute } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/researches/tree')({
@@ -5,5 +6,5 @@ export const Route = createFileRoute('/researches/tree')({
 })
 
 function RouteComponent() {
-  return <div>Hello "/researches/tree"!</div>
+  return <Page />
 }
