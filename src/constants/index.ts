@@ -9,7 +9,7 @@ export const NAV_ITEMS = [
   { type: 'header', label: 'Component Research' },
   {
     label: 'Select Menus',
-    to: '/researches/select-menus',
+    to: '/researches/tree',
     icon: MousePointer2,
   },
 ]
